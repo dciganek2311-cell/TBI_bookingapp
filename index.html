@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Booking App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+</head>
+<body>
+<div id="app"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "YOUR_KEY",
+  authDomain: "YOUR_DOMAIN",
+  projectId: "YOUR_PROJECT_ID"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+document.getElementById("app").innerHTML = `
+<h2>Mini Booking Sustav</h2>
+<input id="email" placeholder="email"/>
+<input id="pass" placeholder="password" type="password"/>
+<button onclick="register()">Register</button>
+<button onclick="login()">Login</button>
+<hr/>
+<input id="name" placeholder="Naziv eventa"/>
+<input id="date" type="date"/>
+<button onclick="add()">Dodaj</button>
+<div id="list"></div>
+`;
+
+function register(){
+  auth.createUserWithEmailAndPassword(email.value, pass.value);
+}
+function login(){
+  auth.signInWithEmailAndPassword(email.value, pass.value);
+}
+function add(){
+  db.collection("events").add({
+    name: name.value,
+    date: date.value
+  });
+}
+db.collection("events").onSnapshot(s=>{
+  let html="";
+  s.forEach(doc=>{
+    let d=doc.data();
+    html += `<div>${d.date} - ${d.name}</div>`;
+  });
+  list.innerHTML=html;
+});
+</script>
+</body>
+</html>
